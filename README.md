@@ -12,7 +12,7 @@ A homemade wooden rotating serving table upgraded with a six-wire stepper motor,
 ## Features
 
 - Local Wi-Fi access point; no internet connection required.
-- Graphical live angle indicator and eight preset positions.
+- Graphical live angle indicator, target angle, motor-step counter and eight preset positions.
 - Custom position from 0° to 360°.
 - 0° at the right; positive angles counterclockwise.
 - Large colored controls: left, stop, right.
@@ -71,14 +71,14 @@ ULN2003 reference: [Texas Instruments datasheet](https://www.ti.com/lit/ds/symli
 
 The documented prototype used **6089 commanded steps per complete table revolution**. The four-phase single-coil sequence is 1 → 3 → 2 → 4 (logical driver inputs). The default step interval is 5030 µs, adjustable from 8000 to 2000 µs. The geometric ratio of the 548 mm table and 18 mm rubber wheel is approximately 30.44:1; the actual step count depends on the motor and friction drive.
 
-Adjust the steps-per-table-revolution value if a 360° test does not return to the reference mark. SET ZERO defines the current mechanical position manually. Calibration is stored in RAM; adjust the default in the sketch for permanent use. The table has no encoder or automatic reference switch: slip, missed steps or movement while the motor is released can affect actual position. The on-screen angle is calculated, not independently measured.
+Stop the motor before changing the steps-per-table-revolution value if a 360° test does not return to the reference mark. SET ZERO defines the current mechanical position manually. Calibration is stored in RAM; adjust the default in the sketch for permanent use. The table has no encoder or automatic reference switch: slip, missed steps or movement while the motor is released can affect actual position. The on-screen angle is calculated, not independently measured.
 
 ## Source files
 
 - `SMART_POSITIONING_TABLE_2027.ino` — ESP32 firmware and embedded browser interface.
 - `WIRING_DIAGRAM.png` — logical wiring diagram.
 
-**Release note:** This public sketch reconstructs the documented settings of the working prototype; the original final source was not available verbatim. It preserves the confirmed GPIOs, phase order, calibration, angle convention and direction commands. The reconstructed dashboard/firmware has not been tested on the physical table. Verify first at low speed. The wiring diagram is likewise a logical reconstruction.
+**Release note:** This is the original working prototype sketch supplied by Lifehackstogo, including the complete embedded dashboard. The source has been copied without modifications. The wiring diagram is a logical reconstruction; the physical driver-channel mapping and center-tap colors must still be verified against the actual assembly.
 
 ---
 
